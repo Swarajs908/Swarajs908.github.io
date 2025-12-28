@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Radheshyam Pins</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial;
+      background:#f2f2f2;
+    }
+
+    .header{
+      background:#e60023;
+      color:white;
+      padding:15px;
+      text-align:center;
+      font-size:22px;
+      font-weight:bold;
+    }
+
+    .topbar{
+      display:flex;
+      gap:8px;
+      padding:10px;
+      background:white;
+    }
+
+    .topbar input[type="text"]{
+      flex:1;
+      padding:10px;
+      border-radius:20px;
+      border:1px solid #ccc;
+      outline:none;
+    }
+
+    .upload{
+      background:#e60023;
+      color:white;
+      padding:10px 14px;
+      border-radius:50%;
+      cursor:pointer;
+      font-size:18px;
+    }
+
+    .upload input{
+      display:none;
+    }
+
+    .grid{
+      column-count:2;
+      column-gap:12px;
+      padding:12px;
+    }
+
+    .card{
+      background:white;
+      margin-bottom:12px;
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .card img{
+      width:100%;
+      display:block;
+    }
+
+    .card p{
+      padding:10px;
+      margin:0;
+      font-size:14px;
+    }
+
+    .like{
+      padding:8px 10px;
+      cursor:pointer;
+      font-size:16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">📌 Radheshyam Pins</div>
+
+  <div class="topbar">
+    <input type="text" placeholder="Search ideas..." onkeyup="searchPins(this.value)">
+    <label class="upload">
+      ➕
+      <input type="file" accept="image/*" onchange="uploadImage(event)">
+    </label>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <div class="card">
+      <img src="https://picsum.photos/400/600?1">
+      <p class="text">Dream big ✨</p>
+      <div class="like" onclick="like(this)">❤️ <span>0</span></div>
+    </div>
+
+    <div class="card">
+      <img src="https://picsum.photos/400/500?2">
+      <p class="text">Aesthetic vibes 🌸</p>
+      <div class="like" onclick="like(this)">❤️ <span>0</span></div>
+    </div>
+
+  </div>
+
+  <script>
+    function like(el){
+      let count = el.querySelector("span");
+      count.innerText = parseInt(count.innerText) + 1;
+    }
+
+    function searchPins(value){
+      value = value.toLowerCase();
+      let cards = document.querySelectorAll(".card");
+      cards.forEach(card=>{
+        let text = card.querySelector(".text").innerText.toLowerCase();
+        card.style.display = text.includes(value) ? "block" : "none";
+      });
+    }
+
+    function uploadImage(event){
+      let file = event.target.files[0];
+      if(!file) return;
+
+      let reader = new FileReader();
+      reader.onload = function(){
+        let card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${reader.result}">
+          <p class="text">My upload 📸</p>
+          <div class="like" onclick="like(this)">❤️ <span>0</span></div>
+        `;
+        document.getElementById("grid").prepend(card);
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+
+</body>
+</html>
